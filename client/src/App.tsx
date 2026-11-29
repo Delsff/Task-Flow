@@ -5,16 +5,16 @@ import { useTasks, type TaskQuery } from './hooks/useTasks';
 import { useNotification } from './hooks/useNotifications';
 import { useDebounce } from './hooks/useDebounce';
 import { todayRange } from './utils/date';
-import AuthPage from './componenths/auth/AuthPage';
-import SideBar, { type Tab } from './componenths/layout/Sidebar';
-import Header from './componenths/layout/Header';
-import StatsCards from './componenths/tasks/StatsCards';
-import TaskForm from './componenths/tasks/TaskForm';
-import TaskFilters, { type FilterValue } from './componenths/tasks/TaskFilters';
-import TagFilter from './componenths/tasks/TagFilter';
-import TaskList from './componenths/tasks/TaskList';
-import EditTaskModal from './componenths/tasks/EditTaskModal';
-import SettingsPage from './componenths/settings/SettingsPage';
+import AuthPage from './components/auth/AuthPage';
+import SideBar, { type Tab } from './components/layout/Sidebar';
+import Header from './components/layout/Header';
+import StatsCards from './components/tasks/StatsCards';
+import TaskForm from './components/tasks/TaskForm';
+import TaskFilters, { type FilterValue } from './components/tasks/TaskFilters';
+import TagFilter from './components/tasks/TagFilter';
+import TaskList from './components/tasks/TaskList';
+import EditTaskModal from './components/tasks/EditTaskModal';
+import SettingsPage from './components/settings/SettingsPage';
 import './App.css';
 
 export default function App() {
