@@ -6,6 +6,39 @@ const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '30d' });
 };
 
+const demoLogin = async (req, res) => {
+  try {
+    const email = (process.env.DEMO_EMAIL || 'demo@taskflow.app').toLowerCase().trim();
+    const password = process.env.DEMO_PASSWORD || 'DemoPass123!';
+    const name = process.env.DEMO_NAME || 'Demo User';
+    let user = await User.findOne({ email });
+    if (!user) {
+      const salt = await bcrypt.genSalt(10);
+      const hashedPassword = await bcrypt.hash(password, salt);
+      user = await User.create({
+        name,
+        email,
+        password: hashedPassword,
+      });
+    } else {
+      const matches = await bcrypt.compare(password, user.password);
+      if (!matches) {
+        const salt = await bcrypt.genSalt(10);
+        user.password = await bcrypt.hash(password, salt);
+        await user.save();
+      }
+    }
+    return res.json({
+      _id: user.id,
+      name: user.name,
+      email: user.email,
+      token: generateToken(user._id),
+    });
+  } catch (error) {
+    return res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
 const registerUser = async (req, res) => {
   try {
     const name = req.body.name?.trim();
@@ -101,4 +134,4 @@ const changePassword = async (req, res) => {
   }
 };
 
-module.exports = { registerUser, loginUser, updateProfile, changePassword };
+module.exports = { registerUser, loginUser, updateProfile, changePassword, demoLogin };
