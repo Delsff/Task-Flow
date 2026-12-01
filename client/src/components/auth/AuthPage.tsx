@@ -34,16 +34,12 @@ export default function AuthPage({ onLoginSuccess }: Props) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const authenticate = async (url: string, payload: object) => {
     if (loading) return;
     setError('');
     setLoading(true);
     try {
-      const { data } = await api.post<User>(
-        isLogin ? '/auth/login' : '/auth/register',
-        isLogin ? { email, password } : { name, email, password },
-      );
+      const { data } = await api.post<User>(url, payload);
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data));
       onLoginSuccess(data);
@@ -53,6 +49,20 @@ export default function AuthPage({ onLoginSuccess }: Props) {
       setLoading(false);
     }
   };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    authenticate(
+      isLogin ? '/auth/login' : '/auth/register',
+      isLogin ? { email, password } : { name, email, password },
+    );
+  };
+
+  const handleDemo = () =>
+    authenticate('/auth/login', {
+      email: 'demo@example.com',
+      password: 'demo1234',
+    });
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-slate-100 p-4'>
@@ -127,6 +137,20 @@ export default function AuthPage({ onLoginSuccess }: Props) {
             )}
           </button>
         </form>
+        {isLogin && (
+          <button
+            type='button'
+            onClick={handleDemo}
+            disabled={loading}
+            className='mt-3 w-full cursor-pointer rounded-xl border border-slate-200 py-3 text-sm font-semibold text-slate-600 transition-all hover:bg-slate-50 disabled:opacity-60'
+          >
+            Try demo account
+          </button>
+        )}
+        <p className='mt-4 text-center text-xs text-slate-400'>
+          This is a portfolio demo project. Please use any fake test data (e.g. test@example.com)
+          and don't enter real credentials.
+        </p>
         <div className='mt-6 text-center'>
           <button
             type='button'
