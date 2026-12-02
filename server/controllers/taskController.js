@@ -13,7 +13,7 @@ const parseDate = (value) => {
 };
 const getTasks = async (req, res) => {
   try {
-    const { status, priority, search, sort, order, dueForm, dueTo, tag } = req.query;
+    const { status, priority, search, sort, order, dueFrom, dueTo, tag } = req.query;
     const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
     const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 10, 1), 50);
     const filter = { user: req.user._id };
@@ -26,7 +26,7 @@ const getTasks = async (req, res) => {
     if (typeof tag === 'string' && tag.trim()) {
       filter.tags = tag.trim().toLowerCase();
     }
-    const from = parseDate(dueForm);
+    const from = parseDate(dueFrom);
     const to = parseDate(dueTo);
     if (from || to) {
       filter.dueDate = {};
@@ -102,8 +102,8 @@ const updateTask = async (req, res) => {
     if (priority !== undefined) task.priority = priority;
     if (dueDate !== undefined) task.dueDate = dueDate;
     if (tags !== undefined) task.tags = tags;
-    const updateTask = await task.save();
-    res.status(200).json(updateTask);
+    const updatedTask = await task.save();
+    res.status(200).json(updatedTask);
   } catch (error) {
     res.status(500).json({ message: 'Error updating task', error: error.message });
   }
