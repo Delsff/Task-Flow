@@ -20,7 +20,6 @@ import './App.css';
 export default function App() {
   const { user, login, logout, updateUser } = useAuth();
   const { items: notifications, push, clear } = useNotification();
-
   const [tab, setTab] = useState<Tab>('dashboard');
   const [filter, setFilter] = useState<FilterValue>('all');
   const [tag, setTag] = useState<string | undefined>();
@@ -98,7 +97,6 @@ export default function App() {
     push(`Task "${updated.title}" updated`);
   };
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Delete this task?')) return;
     try {
       await deleteTask(id);
     } catch {

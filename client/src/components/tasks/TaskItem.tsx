@@ -1,6 +1,8 @@
 import { CalendarClock, CheckCircle2, Circle, Pencil, Trash2 } from 'lucide-react';
 import type { PriorityType, StatusType, Task } from '../../types/task';
 import { isOverdue } from '../../utils/date';
+import { useState } from 'react';
+import ConfirmDialog from './ConfirmDialog';
 
 const priorityStyles: Record<PriorityType, string> = {
   LOW: 'bg-slate-100 text-slate-500',
@@ -17,6 +19,7 @@ interface Props {
 }
 
 export default function TaskItem({ task, onStatusChange, onEdit, onDelete, onTagClick }: Props) {
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const done = task.status === 'completed';
   const overdue = !done && isOverdue(task.dueDate);
   const tags = task.tags ?? [];
@@ -40,7 +43,6 @@ export default function TaskItem({ task, onStatusChange, onEdit, onDelete, onTag
           >
             {task.title}
           </button>
-
           {task.description && (
             <p className='mt-0.5 line-clamp-2 text-xs text-slate-500'>{task.description}</p>
           )}
@@ -90,13 +92,23 @@ export default function TaskItem({ task, onStatusChange, onEdit, onDelete, onTag
           <Pencil size={18} />
         </button>
         <button
-          onClick={() => onDelete(task._id)}
+          onClick={() => setConfirmOpen(true)}
           aria-label={`Delete task ${task.title}`}
           className='cursor-pointer p-1 text-slate-300 transition-colors hover:text-red-500'
         >
           <Trash2 size={18} />
         </button>
       </div>
+      <ConfirmDialog
+        open={confirmOpen}
+        title='Delete this task?'
+        description={`"${task.title}" will be permanently deleted. This can't be undone.`}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={() => {
+          setConfirmOpen(false);
+          onDelete(task._id);
+        }}
+      />
     </div>
   );
 }
