@@ -183,4 +183,4 @@ npm run test:coverage
 
 ## Screenshots
 
-<img width="1912" height="893" alt="task-flow" src="https://github.com/user-attachments/assets/33c89114-27c7-4f67-aab2-f96d89235527" />
+<img width="1829" height="860" alt="taskflow" src="https://github.com/user-attachments/assets/91050df9-3966-4501-b56c-6e1a1a46d342" />
