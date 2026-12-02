@@ -58,11 +58,7 @@ export default function AuthPage({ onLoginSuccess }: Props) {
     );
   };
 
-  const handleDemo = () =>
-    authenticate('/auth/login', {
-      email: 'demo@example.com',
-      password: 'demo1234',
-    });
+  const handleDemo = () => authenticate('/auth/demo', {});
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-slate-100 p-4'>

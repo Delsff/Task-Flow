@@ -13,13 +13,12 @@ const demoLogin = async (req, res) => {
     const name = process.env.DEMO_NAME || 'Demo User';
     let user = await User.findOne({ email });
     if (!user) {
-      const salt = await bcrypt.genSalt(10);
-      const hashedPassword = await bcrypt.hash(password, salt);
-      user = await User.create({
-        name,
-        email,
-        password: hashedPassword,
-      });
+      try {
+        user = await User.create({ name, email, password: await bcrypt.hash(password, 10) });
+      } catch (err) {
+        if (err.code !== 11000) throw err;
+        user = await User.findOne({ email });
+      }
     } else {
       const matches = await bcrypt.compare(password, user.password);
       if (!matches) {
